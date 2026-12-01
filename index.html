@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ReWear Studio transforms old clothing into unique, personal pieces. Create your redesign online.">
+<title>ReWear Studio — Old Clothes. New Stories.</title>
+<style>
+:root{--brand:#657b59;--brand-dark:#344634;--ink:#20251f;--paper:#faf9f5;--muted:#73786f;--line:#e4e7df;--accent:#d9e3d1;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+img{display:block;width:100%;object-fit:cover;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 6%;z-index:10;flex-wrap:wrap;gap:8px;}
+.logo{font-weight:800;font-size:20px;color:var(--brand-dark);letter-spacing:-.5px;}
+.logo span{color:var(--brand);}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap;}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;}
+nav a:hover{color:var(--brand);}
+@keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.hero{padding:74px 6%;background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;text-align:center;}
+.hero h1{font-size:clamp(32px,6vw,52px);margin-bottom:12px;animation:rise .7s ease both;}
+.hero p{max-width:650px;margin:0 auto 26px;font-size:17px;opacity:.95;animation:rise .7s ease .15s both;}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);padding:12px 28px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:.2s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-dark{background:var(--brand-dark);color:#fff;}
+.btn-outline{background:transparent;border:1px solid var(--brand-dark);color:var(--brand-dark);}
+section{padding:60px 6%;}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:8px;color:var(--brand-dark);}
+h3{margin-bottom:8px;}
+.sub{color:var(--muted);margin-bottom:28px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08);}
+.card h3{font-size:18px;}
+.card p{font-size:14px;color:var(--muted);}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:9px;margin-bottom:15px;}
+.btn-small{display:inline-block;margin-top:12px;padding:8px 18px;background:var(--brand);color:#fff;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;border:0;cursor:pointer;}
+.quote{background:#fff;border-left:4px solid var(--brand);padding:18px 22px;border-radius:8px;margin-bottom:14px;font-style:italic;}
+.quote b{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted);}
+.contact-box,.builder{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 35px rgba(45,55,40,.05);}
+.builder-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;}
+.field{margin:18px 0;}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px;}
+select,input,textarea{width:100%;padding:12px 13px;border:1px solid #d8ddd3;border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none;}
+select:focus,input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(101,123,89,.12);}
+.option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.option{border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:flex;gap:9px;align-items:center;transition:.18s;background:#fff;}
+.option:hover{border-color:var(--brand);}
+.option.selected{border-color:var(--brand);background:#edf2e8;box-shadow:inset 0 0 0 1px var(--brand);}
+.option input{width:auto;accent-color:var(--brand);}
+.estimate{background:var(--brand-dark);color:white;border-radius:15px;padding:23px;position:sticky;top:92px;}
+.estimate p{color:#e1e8dc;font-size:14px;}
+.estimate-price{font-size:30px;font-weight:800;margin:6px 0;}
+.summary-list{list-style:none;margin:18px 0;border-top:1px solid #60715d;padding-top:12px;}
+.summary-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;}
+.summary-list span{color:#e1e8dc;}
+.estimate .btn{width:100%;margin-top:10px;}
+.note{font-size:12px;color:var(--muted);margin-top:12px;}
+.quiz{background:#edf1e8;border-radius:16px;padding:26px;}
+.quiz-question{margin:16px 0 8px;font-weight:700;}
+.quiz-options{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px;}
+.quiz-options button{background:white;border:1px solid #d6ddcf;border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink);}
+.quiz-options button.active{background:var(--brand-dark);color:white;border-color:var(--brand-dark);}
+.quiz-result{background:#fff;border-radius:12px;padding:18px;margin-top:18px;display:none;}
+.quiz-result.show{display:block;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gallery-grid img{height:250px;border-radius:12px;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.filter-btn{border:1px solid var(--line);padding:8px 16px;border-radius:999px;background:#fff;cursor:pointer;}
+.filter-btn.active{background:var(--brand-dark);color:white;border-color:var(--brand-dark);}
+.whats-float{position:fixed;bottom:22px;right:22px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;transition:transform .2s;}
+.whats-float:hover{transform:scale(1.1);}
+footer{background:var(--ink);color:#d6d3d1;padding:34px 6%;text-align:center;font-size:13px;}
+footer a{color:#c5d7b8;}
+.hidden{display:none!important;}
+@media(max-width:760px){.builder-grid{grid-template-columns:1fr;}.estimate{position:static;}.gallery-grid{grid-template-columns:1fr 1fr;}.gallery-grid img{height:180px;}}
+@media(max-width:640px){nav ul{gap:12px;}.hero h1{font-size:30px;}section{padding:48px 6%;}.option-grid{grid-template-columns:1fr 1fr;}.builder,.contact-box{padding:18px;}.gallery-grid{grid-template-columns:1fr 1fr;}.gallery-grid img{height:155px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ReWear <span>Studio</span></div>
+  <ul>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#customizer">Design It</a></li>
+    <li><a href="#revival">Style Quiz</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Old Clothes. New Stories.</h1>
+  <p>We turn forgotten outfits into your next favourite look. Thoughtful redesign, creative repairs, and one-of-a-kind pieces — made from what you already own.</p>
+  <a class="btn" href="#customizer">Build Your Redesign ↗</a>
+</header>
+
+<section id="about">
+  <h2>Fashion deserves a second life.</h2>
+  <p class="sub">A fresh take on the clothes already in your wardrobe.</p>
+  <p>ReWear Studio is a concept fashion-upcycling startup built around one simple idea: your old clothes still have potential. Instead of letting them sit unused, we redesign, repair, and reimagine them into pieces that feel personal, modern, and worth wearing again. Each transformation starts with your garment and your idea — and ends with something uniquely yours.</p>
+</section>
+
+<section id="services">
+  <h2>What We Create</h2>
+  <p class="sub">Give us a garment. Let's give it a new chapter.</p>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85" alt="Denim clothing"><h3>Denim Reimagined</h3><p>Turn old jeans into tote bags, skirts, patchwork jackets, or a fresh fit with custom details.</p><a class="btn-small" href="#customizer" data-prefill="Jeans">Customize</a></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Personal fashion styling"><h3>Wardrobe Remake</h3><p>Give oversized, outdated, or unused pieces a new silhouette, fit, and personality.</p><a class="btn-small" href="#customizer" data-prefill="Shirt">Customize</a></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Sewing and craft"><h3>Repair & Refresh</h3><p>Visible mending, little fixes, new buttons, embroidery, and details that make a piece yours again.</p><a class="btn-small" href="#customizer" data-prefill="Other">Customize</a></div>
+  </div>
+</section>
+
+<section id="customizer">
+  <h2>Transformation Studio</h2>
+  <p class="sub">Build your redesign. Select options to see an instant estimate and a ready-to-send order brief.</p>
+  <div class="builder-grid">
+    <div class="builder">
+      <div class="field">
+        <label for="garment">1 · What are you bringing in?</label>
+        <select id="garment">
+          <option value="Jeans">Old jeans</option><option value="Shirt">Shirt / kurti</option><option value="Dress">Dress</option><option value="Jacket">Jacket</option><option value="Other">Other garment</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>2 · What would you like to make?</label>
+        <div class="option-grid" id="transformOptions">
+          <label class="option selected"><input type="radio" name="transform" value="New fit" checked> New fit / resize</label>
+          <label class="option"><input type="radio" name="transform" value="Tote bag"> Tote bag</label>
+          <label class="option"><input type="radio" name="transform" value="Crop top"> Crop top</label>
+          <label class="option"><input type="radio" name="transform" value="Patchwork"> Patchwork design</label>
+          <label class="option"><input type="radio" name="transform" value="Shorts / skirt"> Shorts / skirt</label>
+          <label class="option"><input type="radio" name="transform" value="Repair"> Repair / refresh</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="style">3 · Choose your style</label>
+        <select id="style"><option>Minimal</option><option>Streetwear</option><option>Boho</option><option>Vintage</option><option>Colourful / playful</option></select>
+      </div>
+      <div class="field">
+        <label>4 · Add finishing touches</label>
+        <div class="option-grid">
+          <label class="option"><input type="checkbox" id="embroidery"> Embroidery (+₹150)</label>
+          <label class="option"><input type="checkbox" id="pockets"> Extra pockets (+₹100)</label>
+          <label class="option"><input type="checkbox" id="patches"> Decorative patches (+₹120)</label>
+          <label class="option"><input type="checkbox" id="rush"> Express turnaround (+₹200)</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="notes">5 · Tell us your idea (optional)</label>
+        <textarea id="notes" rows="3" placeholder="e.g. Make the jeans into a roomy tote with a dark green lining..."></textarea>
+      </div>
+      <div class="field">
+        <label for="customerName">Your name (optional)</label>
+        <input id="customerName" placeholder="Name">
+      </div>
+    </div>
+    <aside class="estimate">
+      <p>YOUR DESIGN ESTIMATE</p>
+      <div class="estimate-price" id="price">₹499 – ₹799</div>
+      <p id="turnaround">Estimated turnaround: 5–7 days</p>
+      <ul class="summary-list" id="summary">
+        <li><span>Garment</span><b>Old jeans</b></li>
+        <li><span>Transformation</span><b>New fit / resize</b></li>
+        <li><span>Style</span><b>Minimal</b></li>
+      </ul>
+      <button class="btn" id="sendOrder" type="button">Send design on WhatsApp ↗</button>
+      <p class="note">Demo pricing only. Final quote depends on fabric, design complexity and studio review.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="revival">
+  <h2>Wardrobe Revival Quiz</h2>
+  <p class="sub">Not sure what to make? Answer two quick questions for an idea.</p>
+  <div class="quiz">
+    <p class="quiz-question">What garment are you trying to revive?</p>
+    <div class="quiz-options" id="quizGarment">
+      <button type="button" data-value="jeans">Jeans</button><button type="button" data-value="shirt">Shirt</button><button type="button" data-value="kurti">Kurti</button><button type="button" data-value="dress">Dress</button>
+    </div>
+    <p class="quiz-question">What vibe do you want?</p>
+    <div class="quiz-options" id="quizVibe">
+      <button type="button" data-value="everyday">Everyday useful</button><button type="button" data-value="bold">Bold & trendy</button><button type="button" data-value="elegant">Elegant</button><button type="button" data-value="creative">Creative / artsy</button>
+    </div>
+    <button class="btn btn-dark" id="getIdea" type="button">Find my transformation idea</button>
+    <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Inspiration Board</h2>
+  <p class="sub">Explore ideas for your next transformation.</p>
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">All ideas</button><button class="filter-btn" data-filter="denim">Denim</button><button class="filter-btn" data-filter="upcycle">Upcycled</button><button class="filter-btn" data-filter="style">Style</button>
+  </div>
+  <div class="gallery-grid">
+    <img data-category="denim" src="https://images.unsplash.com/photo-1541095260020-2b1a7f7b6b58?auto=format&fit=crop&w=800&q=85" alt="Denim inspiration">
+    <img data-category="upcycle" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85" alt="Handmade textile inspiration">
+    <img data-category="style" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Street style inspiration">
+    <img data-category="denim" src="https://images.unsplash.com/photo-1511196044526-5cb3e7a7a6e8?auto=format&fit=crop&w=800&q=85" alt="Denim outfit idea">
+    <img data-category="upcycle" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Fashion detail inspiration">
+    <img data-category="style" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Fashion styling inspiration">
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>Made Personal. Worn Proudly.</h2>
+  <p class="sub">Illustrative testimonials for this concept website. Replace with real customer reviews before publishing.</p>
+  <div class="quote">"I had a pair of jeans I couldn't let go of. Now they're my favourite everyday tote. It's like carrying a memory in a new form."<b>— Sample customer story</b></div>
+  <div class="quote">"The redesign made an old shirt feel like something I would actually buy today. Loved being part of the process."<b>— Sample customer story</b></div>
+</section>
+
+<section id="contact">
+  <h2>Let's remake something.</h2>
+  <p class="sub">Share your idea, get a quote, and plan your garment's second life.</p>
+  <div class="cards">
+    <div class="card"><h3>WhatsApp</h3><p>Share garment photos, ideas, and ask about custom redesigns.</p><a class="btn-small" id="contactWhatsApp" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message the studio</a></div>
+    <div class="card"><h3>Call / Enquire</h3><p>Discuss your redesign idea, timelines, and options.</p><a class="btn-small" href="tel:+910000000000">Call the studio</a></div>
+    <div class="card"><h3>Studio</h3><p>Pune, Maharashtra, India<br>By appointment (demo information — replace with actual details).</p><a class="btn-small" href="#customizer">Create your design</a></div>
+  </div>
+</section>
+
+<a class="whats-float" id="floatingWhatsApp" href="https://wa.me/910000000000" target="_blank" rel="noopener" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347-.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <p>© 2026 ReWear Studio · Pune, Maharashtra · Concept startup website</p>
+  <p style="margin-top:8px;font-size:12px">Crafted by <b> Aarti Kale</b> · ApnoAI Web Development Intern · <a href="https://apnoai.com">apnoai.com</a> · Verify: apnoai.com/verify?id=APN-GY59-SYZ6</p>
+ 
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const garment = $('garment'), style = $('style'), notes = $('notes');
+const addOns = {embroidery:$('embroidery'), pockets:$('pockets'), patches:$('patches'), rush:$('rush')};
+
+const basePrices = {
+  'New fit': [399,699],
+  'Tote bag': [499,799],
+  'Crop top': [449,749],
+  'Patchwork': [599,999],
+  'Shorts / skirt': [499,899],
+  'Repair': [199,449]
+};
+const addOnPrices = {embroidery:150,pockets:100,patches:120,rush:200};
+const addOnNames = {embroidery:'Embroidery',pockets:'Extra pockets',patches:'Decorative patches',rush:'Express turnaround'};
+
+function selectedTransform(){
+  return document.querySelector('input[name="transform"]:checked').value;
+}
+function calculate(){
+  const transform = selectedTransform();
+  const base = basePrices[transform] || [399,699];
+  let extra = 0;
+  let chosen = [];
+  Object.keys(addOns).forEach(key=>{
+    if(addOns[key].checked){extra+=addOnPrices[key];chosen.push(addOnNames[key]);}
+  });
+  let low=base[0]+extra, high=base[1]+extra;
+  const rush=addOns.rush.checked;
+  $('price').textContent=`₹${low.toLocaleString('en-IN')} – ₹${high.toLocaleString('en-IN')}`;
+  $('turnaround').textContent=rush?'Estimated turnaround: 2–3 days (express)':'Estimated turnaround: 5–7 days';
+  $('summary').innerHTML=`
+    <li><span>Garment</span><b>${garment.value}</b></li>
+    <li><span>Transformation</span><b>${transform}</b></li>
+    <li><span>Style</span><b>${style.value}</b></li>
+    <li><span>Add-ons</span><b>${chosen.length?chosen.join(', '):'None'}</b></li>
+  `;
+}
+document.querySelectorAll('input[name="transform"]').forEach(input=>{
+  input.addEventListener('change',()=>{
+    document.querySelectorAll('.option').forEach(label=>label.classList.remove('selected'));
+    input.closest('.option').classList.add('selected');
+    calculate();
+  });
+});
+[garment,style,...Object.values(addOns)].forEach(el=>el.addEventListener('change',calculate));
+document.querySelectorAll('.option input[type="checkbox"]').forEach(input=>{
+  input.addEventListener('change',()=>input.closest('.option').classList.toggle('selected',input.checked));
+});
+document.querySelectorAll('[data-prefill]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    garment.value=button.dataset.prefill;
+    calculate();
+  });
+});
+calculate();
+
+function buildOrderMessage(){
+  const transform=selectedTransform();
+  const selectedAddOns=Object.keys(addOns).filter(k=>addOns[k].checked).map(k=>addOnNames[k]);
+  const price=$('price').textContent;
+  const name=$('customerName').value.trim()||'Not provided';
+  const detail=notes.value.trim()||'No additional notes';
+  return `Hello ReWear Studio! I'd like to request a garment redesign.\n\nName: ${name}\nGarment: ${garment.value}\nTransformation: ${transform}\nStyle: ${style.value}\nAdd-ons: ${selectedAddOns.length?selectedAddOns.join(', '):'None'}\nEstimated price: ${price}\nTurnaround: ${addOns.rush.checked?'2–3 days express':'5–7 days'}\nMy idea: ${detail}\n\nPlease confirm the final quote. I'll share garment photos here.`;
+}
+function openWhatsApp(message){
+  // Replace this demo number with the actual business WhatsApp number.
+  const number='910000000000';
+  window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,'_blank','noopener');
+}
+$('sendOrder').addEventListener('click',()=>openWhatsApp(buildOrderMessage()));
+const generalMessage='Hi ReWear Studio! I would like to enquire about redesigning a garment.';
+$('contactWhatsApp').addEventListener('click',e=>{e.preventDefault();openWhatsApp(generalMessage);});
+$('floatingWhatsApp').addEventListener('click',e=>{e.preventDefault();openWhatsApp(generalMessage);});
+
+// Wardrobe Revival Quiz
+let quizGarment='',quizVibe='';
+function setupQuiz(groupId,key){
+  $(groupId).querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      $(groupId).querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      if(key==='garment')quizGarment=btn.dataset.value;
+      else quizVibe=btn.dataset.value;
+    });
+  });
+}
+setupQuiz('quizGarment','garment');
+setupQuiz('quizVibe','vibe');
+$('getIdea').addEventListener('click',()=>{
+  if(!quizGarment||!quizVibe){
+    $('quizResult').classList.add('show');
+    $('quizResult').innerHTML='<b>One more step!</b><p>Please select both your garment and preferred vibe to reveal your idea.</p>';
+    return;
+  }
+  const ideas={
+    jeans:{everyday:'A sturdy denim tote with a useful inner pocket.',bold:'A patchwork statement mini skirt or cropped jacket.',elegant:'A clean-cut denim midi skirt with subtle contrast stitching.',creative:'A colour-blocked denim bag with fabric patches and visible mending.'},
+    shirt:{everyday:'A relaxed shirt with refreshed buttons and a neat new fit.',bold:'A tied or cropped shirt with playful contrast panels.',elegant:'A tailored blouse with refined sleeves and a shaped waist.',creative:'A patchwork shirt with embroidered details and mixed textures.'},
+    kurti:{everyday:'A comfortable tunic with refreshed neckline and side slits.',bold:'A short kurti styled as a statement top with contrast details.',elegant:'A refined long top with updated sleeves and a minimal trim.',creative:'A patchwork tunic with colourful fabric accents.'},
+    dress:{everyday:'A simple everyday dress with adjusted length and pockets.',bold:'A playful two-piece set made from the dress fabric.',elegant:'A refreshed silhouette with a defined waist and clean hem.',creative:'A skirt-and-top combination with a mix of the original fabric.'}
+  };
+  const idea=ideas[quizGarment][quizVibe];
+  $('quizResult').classList.add('show');
+  $('quizResult').innerHTML=`<b>Your ReWear idea ✨</b><p>${idea}</p><button class="btn-small" id="useQuizIdea">Use this idea in my design</button>`;
+  $('useQuizIdea').addEventListener('click',()=>{
+    const map={jeans:'Jeans',shirt:'Shirt',kurti:'Shirt',dress:'Dress'};
+    garment.value=map[quizGarment];
+    notes.value=idea;
+    if(quizVibe==='bold')style.value='Streetwear';
+    else if(quizVibe==='creative')style.value='Colourful / playful';
+    else if(quizVibe==='elegant')style.value='Minimal';
+    calculate();
+    location.hash='#customizer';
+  });
+});
+
+// Robust image loading: if an external photo fails, show an on-brand illustrated fallback.
+// This keeps every image slot filled even if a photo host is unavailable/offline.
+const imageFallbackSvg = (altText='ReWear Studio') => {
+  const safeLabel = String(altText).replace(/[<>"&]/g, '').slice(0, 42);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"><rect width="900" height="600" fill="#edf1e8"/><circle cx="720" cy="115" r="95" fill="#d9e3d1"/><path d="M335 150 L420 115 L480 115 L565 150 L640 280 L555 330 L510 265 L525 470 L375 470 L390 265 L345 330 L260 280 Z" fill="#657b59" stroke="#344634" stroke-width="12" stroke-linejoin="round"/><path d="M420 115 Q450 170 480 115" fill="none" stroke="#344634" stroke-width="12"/><path d="M390 265 L510 265" stroke="#d9e3d1" stroke-width="10" stroke-dasharray="12 14"/><text x="450" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#344634">${safeLabel || 'ReWear Studio'}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+};
+document.querySelectorAll('img').forEach(img => {
+  img.loading = 'lazy';
+  img.addEventListener('error', () => {
+    if (img.dataset.fallbackDone) return;
+    img.dataset.fallbackDone = 'true';
+    img.src = imageFallbackSvg(img.alt);
+    img.classList.add('image-fallback');
+  }, {once:true});
+});
+
+// Inspiration gallery filters
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.gallery-grid img').forEach(img=>{
+      img.classList.toggle('hidden',filter!=='all'&&img.dataset.category!==filter);
+    });
+  });
+});
+</script>
+</body>
+</html>
